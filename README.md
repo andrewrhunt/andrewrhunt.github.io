@@ -16,4 +16,4 @@ Personal site: writing, book reviews, resume. [Astro](https://astro.build), host
 
 ## Resume
 
-`public/resume.pdf` is built from the LaTeX source in the `resume` repo.
+The PDF lives in [andrewrhunt/resume](https://github.com/andrewrhunt/resume): every change builds a new release, and the resume page links to the latest one.
