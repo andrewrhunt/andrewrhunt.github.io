@@ -1,12 +1,19 @@
 # andrewrhunt.me
 
-Hi there! This is the README file for my site.
+Personal site: writing, book reviews, resume. [Astro](https://astro.build), hosted free on GitHub Pages.
 
-It's based on [Lanyon](https://github.com/poole/lanyon), which is a Jekyll theme that is
-in turn based on [Poole](http://getpoole.com), the Jekyll butler. 
+## Writing and publishing
 
-## License
+- **In the browser or on a phone:** go to `andrewrhunt.me/admin`, sign in with a GitHub token, write, and
+  press Publish. That commits to `master`, and the site rebuilds in about a minute.
+- **As files:** add a Markdown file to `src/content/writing/` (essays and notes) or `src/content/books/` (reviews),
+  commit, push. Front matter fields are defined in `src/content.config.ts`.
+- `draft: true` keeps something off the live site but visible in `npm run dev`.
 
-Open sourced under the [MIT license](LICENSE.md).
+## Local
 
-<3
+`npm install`, then `npm run dev` (preview at localhost:4321) or `npm run build`.
+
+## Resume
+
+`public/resume.pdf` is built from the LaTeX source in the `resume` repo.

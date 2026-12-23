@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import portrait from "../assets/portrait.jpg";
+import { SITE } from "../lib";
+---
+<Base title="About">
+  <h1>About</h1>
+  <Image src={portrait} alt="Andrew Hunt on a snowy boardwalk" width={640} loading="eager" style="max-width:240px;float:right;margin:4px 0 16px 24px" class="portrait" />
+  <div class="prose">
+    <p>I'm Andrew Hunt, a compensation engineer at Pave. I help compensation teams of all sizes put AI to work: merit
+      cycle forecasts, budgeting, market pricing, benchmarking, analytics and reporting.</p>
+    <p>Before Pave I spent six years in compensation and people analytics at Aon (McLagan), working with clients from
+      bulge-bracket banks and asset managers to pre-seed startups, and later as an analytics engineer. I also did
+      go-to-market analytics at Wiz.</p>
+    <p>I studied economics and computer science at Fordham (go Rams), and I'm now in Georgia Tech's online master's in
+      computer science.</p>
+    <p>Outside work: TODO (music, books, the homelab, Fordham basketball, the Rangers and Mets...).</p>
+  </div>
+  <div class="sec" style="clear:both">elsewhere</div>
+  <ul class="list">
+    <li><span class="d">email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+    <li><span class="d">github</span><a href={SITE.github}>andrewrhunt</a></li>
+    <li><span class="d">linkedin</span><a href={SITE.linkedin}>in/andrewrhunt</a></li>
+  </ul>
+</Base>
+<style>@media (max-width:560px){ .portrait{ float:none !important; margin:0 0 16px !important; max-width:100% !important; } }</style>

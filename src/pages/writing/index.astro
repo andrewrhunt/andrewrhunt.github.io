@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import { writing, ymd } from "../../lib";
+const posts = await writing();
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+---
+<Base title="Writing" description="Essays and notes by Andrew Hunt.">
+  <h1>Writing</h1>
+  <p class="mut">Essays, plus shorter <span style="color:var(--cyan)">notes</span>: things I'm learning, half-formed ideas, links worth keeping.</p>
+  {years.map((y) => <>
+    <div class="sec">{y}</div>
+    <ul class="list">
+      {posts.filter((p) => p.data.date.getFullYear() === y).map((p) => (
+        <li><span class="d">{ymd(p.data.date)}</span>
+          <span><a href={`/writing/${p.id}`}>{p.data.title}</a>{p.data.kind === "note" && <span class="k">note</span>}{p.data.draft && <span class="k" style="color:var(--bad)">draft</span>}</span>
+          {p.data.description && <span class="s">{p.data.description}</span>}</li>
+      ))}
+    </ul>
+  </>)}
+</Base>

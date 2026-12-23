@@ -1,0 +1,51 @@
+backend:
+  name: github
+  repo: andrewrhunt/andrewrhunt.github.io
+  branch: master
+  commit_messages:
+    create: "new {{collection}}: {{slug}}"
+    update: "edit {{collection}}: {{slug}}"
+    delete: "delete {{collection}}: {{slug}}"
+
+site_url: https://andrewrhunt.me
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: writing
+    label: Writing
+    label_singular: Post
+    folder: src/content/writing
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{date | date('YYYY-MM-DD')}} · {{title}} ({{kind}})"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { name: kind, label: Kind, widget: select, options: [essay, note], default: note }
+      - { name: description, label: "One-line description", widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: "Draft (hidden from the site)", widget: boolean, default: true }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: books
+    label: Books
+    label_singular: Book
+    folder: src/content/books
+    create: true
+    slug: "{{slug}}"
+    media_folder: ""      # covers sit next to the review, so Astro can optimize them
+    public_folder: ""
+    summary: "{{title}} · {{author}} · {{rating}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: author, label: Author, widget: string }
+      - { name: finished, label: "Finished (empty = reading now)", widget: datetime, format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: rating, label: "Rating (0–5, halves ok)", widget: number, value_type: float, min: 0, max: 5, step: 0.5, required: false }
+      - { name: cover, label: Cover, widget: image, required: false }
+      - { name: summary, label: "One line for the shelf", widget: string, required: false }
+      - { name: isbn, label: ISBN, widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: "Draft (hidden from the site)", widget: boolean, default: true }
+      - { name: body, label: Review, widget: markdown }

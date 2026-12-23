@@ -1,0 +1,29 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { books, ymd, stars } from "../../lib";
+export async function getStaticPaths() {
+  return (await books()).map((b) => ({ params: { slug: b.id }, props: { b } }));
+}
+const { b } = Astro.props;
+const { Content } = await render(b);
+const d = b.data;
+---
+<Base title={`${d.title} by ${d.author}`} description={d.summary}>
+  <article>
+    <div class={d.cover ? "book" : ""}>
+      {d.cover && <Image src={d.cover} alt={`Cover of ${d.title}`} width={240} />}
+      <div>
+        <h1>{d.title}</h1>
+        <div class="meta" style="margin:0 0 1em">{d.author}</div>
+        <p>{d.rating != null && <span class="stars">{stars(d.rating)}</span>}
+          <span class="mut">{d.finished ? ` · finished ${ymd(d.finished)}` : " reading now"}</span></p>
+        {d.summary && <p class="mut">{d.summary}</p>}
+      </div>
+    </div>
+    <div class="prose"><Content /></div>
+  </article>
+  <hr />
+  <p><a href="/books">← the shelf</a></p>
+</Base>

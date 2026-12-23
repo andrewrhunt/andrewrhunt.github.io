@@ -1,0 +1,20 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { writing, ymd, minutes } from "../../lib";
+export async function getStaticPaths() {
+  return (await writing()).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base title={p.data.title} description={p.data.description}>
+  <article>
+    <h1>{p.data.title}</h1>
+    <div class="meta">{ymd(p.data.date)}{p.data.updated && ` · updated ${ymd(p.data.updated)}`} · {minutes(p.body)} min{p.data.kind === "note" && " · note"}</div>
+    <div class="prose"><Content /></div>
+    {p.data.tags.length > 0 && <p class="tags">{p.data.tags.map((t) => <a>{t}</a>)}</p>}
+  </article>
+  <hr />
+  <p><a href="/writing">← all writing</a></p>
+</Base>

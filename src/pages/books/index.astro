@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import { books, ymd, stars } from "../../lib";
+const all = await books();
+const reading = all.filter((b) => !b.data.finished);
+const read = all.filter((b) => b.data.finished);
+const years = [...new Set(read.map((b) => b.data.finished!.getFullYear()))];
+---
+<Base title="Books" description="What Andrew Hunt is reading, with reviews.">
+  <h1>Books</h1>
+  <p class="mut">What I'm reading and what I thought of it. Ratings out of five.</p>
+  {reading.length > 0 && <>
+    <div class="sec">reading now</div>
+    <ul class="list">{reading.map((b) => <li><span class="d">—</span><span><a href={`/books/${b.id}`}>{b.data.title}</a> <span class="mut">· {b.data.author}</span></span></li>)}</ul>
+  </>}
+  {years.map((y) => <>
+    <div class="sec">{y} · {read.filter((b) => b.data.finished!.getFullYear() === y).length} books</div>
+    <ul class="list">
+      {read.filter((b) => b.data.finished!.getFullYear() === y).map((b) => (
+        <li><span class="d">{ymd(b.data.finished!)}</span>
+          <span><a href={`/books/${b.id}`}>{b.data.title}</a> <span class="mut">· {b.data.author}</span> <span class="stars">{stars(b.data.rating)}</span>{b.data.draft && <span class="k" style="color:var(--bad)">draft</span>}</span>
+          {b.data.summary && <span class="s">{b.data.summary}</span>}</li>
+      ))}
+    </ul>
+  </>)}
+  {all.length === 0 && <p class="mut">Nothing here yet.</p>}
+</Base>

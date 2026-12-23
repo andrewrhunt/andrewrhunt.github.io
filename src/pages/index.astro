@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import headshot from "../assets/headshot.jpg";
+import { writing, books, ymd, stars } from "../lib";
+const posts = (await writing()).slice(0, 6);
+const shelf = await books();
+const reading = shelf.filter((b) => !b.data.finished);
+const recent = shelf.filter((b) => b.data.finished).slice(0, 4);
+---
+<Base>
+  <section class="intro">
+    <div>
+      <h1>Hi, I'm Andrew.</h1>
+      <p>I'm a compensation engineer at <a href="https://www.pave.com">Pave</a> in New York, helping compensation teams
+        become AI-native. Before that, six years of compensation and people analytics at Aon (McLagan), and go-to-market
+        data at Wiz. I'm working on a master's in computer science at Georgia Tech.</p>
+      <p class="mut">This is where I write in public: essays, shorter notes, and reviews of what I'm reading.</p>
+    </div>
+    <Image src={headshot} alt="Andrew Hunt" width={264} height={264} loading="eager" />
+  </section>
+
+  <div class="sec">recent writing</div>
+  <ul class="list">
+    {posts.map((p) => (
+      <li><span class="d">{ymd(p.data.date)}</span>
+        <span><a href={`/writing/${p.id}`}>{p.data.title}</a>{p.data.kind === "note" && <span class="k">note</span>}</span></li>
+    ))}
+  </ul>
+  <p><a href="/writing">all writing →</a></p>
+
+  {(reading.length > 0 || recent.length > 0) && <>
+    <div class="sec">books</div>
+    <ul class="list">
+      {reading.map((b) => <li><span class="d">reading</span><span><a href={`/books/${b.id}`}>{b.data.title}</a> <span class="mut">· {b.data.author}</span></span></li>)}
+      {recent.map((b) => <li><span class="d">{ymd(b.data.finished!)}</span><span><a href={`/books/${b.id}`}>{b.data.title}</a> <span class="stars">{stars(b.data.rating)}</span></span></li>)}
+    </ul>
+    <p><a href="/books">the shelf →</a></p>
+  </>}
+</Base>
