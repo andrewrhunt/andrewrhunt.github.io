@@ -1,0 +1,11 @@
+# Weekly update PRs for the build tools and the GitHub Actions used to deploy.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      astro: { patterns: ["astro", "@astrojs/*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
