@@ -2,7 +2,7 @@ import { getCollection } from "astro:content";
 
 export const SITE = {
   name: "Andrew Hunt",
-  description: "Compensation engineer in New York. Writing, book reviews and notes.",
+  description: "Andrew Hunt: compensation engineer at Pave, in Queens. Writing, book reviews and notes.",
   email: "hunt.andrew.r@gmail.com",
   github: "https://github.com/andrewrhunt",
   linkedin: "https://www.linkedin.com/in/andrewrhunt/",
